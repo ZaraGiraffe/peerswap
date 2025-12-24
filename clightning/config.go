@@ -410,7 +410,7 @@ func applyConfigMap(c *Config, configs map[string]ConfigEntry) {
 		c.Bitcoin.RpcPassword = v.ValueStr
 	}
 	if v, ok := configs["bitcoin-rpcconnect"]; ok {
-		c.Bitcoin.RpcHost = v.ValueStr
+		c.Bitcoin.RpcHost = "http://" + v.ValueStr
 	}
 	if v, ok := configs["bitcoin-rpcport"]; ok {
 		c.Bitcoin.RpcPort = uint(v.ValueInt)
